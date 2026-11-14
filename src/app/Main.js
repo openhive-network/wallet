@@ -3,23 +3,19 @@ import 'core-js/stable';
 import 'regenerator-runtime/runtime';
 import 'whatwg-fetch';
 import store from 'store';
-import { VIEW_MODE_WHISTLE, PARAM_VIEW_MODE } from 'shared/constants';
 import './assets/stylesheets/app.scss';
 import plugins from 'app/utils/JsPlugins';
 import Iso from 'iso';
 import { clientRender } from 'shared/UniversalRender';
 import { serverApiRecordEvent } from 'app/utils/ServerApiClient';
 import * as hive from '@hiveio/hive-js';
+import applyHiveChainConfig from 'shared/HiveChainConfig';
 import { determineViewMode } from 'app/utils/Links';
 import frontendLogger from 'app/utils/FrontendLogger';
 import Cookies from 'universal-cookie';
 import ConsoleExports from './utils/ConsoleExports';
 
 window.addEventListener('error', frontendLogger);
-
-const CMD_LOG_T = 'log-t';
-const CMD_LOG_TOGGLE = 'log-toggle';
-const CMD_LOG_O = 'log-on';
 
 try {
     if (process.env.NODE_ENV === 'development') {
@@ -37,8 +33,7 @@ function runApp(initial_state) {
     const cookies = new Cookies();
     const alternativeApiEndpoints = config.alternative_api_endpoints;
     const cookie_endpoint = cookies.get('user_preferred_api_endpoint');
-    const currentApiEndpoint =
-        cookie_endpoint === null || cookie_endpoint === undefined
+    const currentApiEndpoint = cookie_endpoint === null || cookie_endpoint === undefined
             ? config.hived_connection_client
             : cookie_endpoint;
 
@@ -50,7 +45,7 @@ function runApp(initial_state) {
         failover_threshold: config.failover_threshold,
         rebranded_api: true,
     });
-    hive.config.set('address_prefix', config.address_prefix);
+    applyHiveChainConfig(hive.config, config);
     hive.config.set('rebranded_api', true);
     hive.broadcast.updateOperations();
 
@@ -68,18 +63,15 @@ function runApp(initial_state) {
 
     const locale = store.get('language');
     if (locale) initial_state.user.locale = locale;
-    initial_state.user.maybeLoggedIn =
-        store.get('autopost2') || sessionStorage.getItem('username');
+    initial_state.user.maybeLoggedIn = store.get('autopost2') || sessionStorage.getItem('username');
     if (initial_state.user.maybeLoggedIn) {
-        const username = new Buffer(store.get('autopost2'), 'hex')
+        const username = Buffer.from(store.get('autopost2'), 'hex')
             .toString()
             .split('\t')[0];
         initial_state.user.current = {
             username,
         };
     }
-
-    const location = `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
     try {
         clientRender(initial_state);
@@ -93,7 +85,8 @@ if (!window.Intl) {
     require.ensure(
         ['intl/dist/Intl'],
         (require) => {
-            window.IntlPolyfill = window.Intl = require('intl/dist/Intl');
+            window.Intl = require('intl/dist/Intl');
+            window.IntlPolyfill = window.Intl;
             require('intl/locale-data/jsonp/en-US.js');
             require('intl/locale-data/jsonp/es.js');
             require('intl/locale-data/jsonp/ru.js');

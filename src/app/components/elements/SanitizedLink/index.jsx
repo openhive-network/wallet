@@ -3,7 +3,9 @@ import PropTypes from 'prop-types';
 import tt from 'counterpart';
 import classnames from 'classnames';
 import shouldComponentUpdate from 'app/utils/shouldComponentUpdate';
-import { looksPhishy } from 'app/utils/Phishing';
+import looksPhishy from 'app/utils/Phishing';
+
+const SAFE_URL_PATTERN = /^https?:\/\//i;
 
 export default class SanitizedLink extends React.Component {
     static propTypes = {
@@ -37,7 +39,7 @@ export default class SanitizedLink extends React.Component {
             'SanitizedLink--phishyLink': isPhishy,
         });
 
-        if (!isPhishy) {
+        if (!isPhishy && SAFE_URL_PATTERN.test(url)) {
             return (
                 <a
                     className={classes}

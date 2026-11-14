@@ -8,14 +8,13 @@ import os from 'os';
 import favicon from 'koa-favicon';
 import staticCache from 'koa-static-cache';
 import isBot from 'koa-isbot';
-import session from '@steem/crypto-session';
 import csrf from 'koa-csrf';
-import minimist from 'minimist';
 import config from 'config';
 import { routeRegex } from 'app/ResolveRoute';
 import secureRandom from 'secure-random';
 import userIllegalContent from 'app/utils/userIllegalContent';
 import koaLocale from 'koa-locale';
+import hiveCryptoSession from './hive-crypto-session';
 import useEnterAndConfirmMobilePages from './sign_up_pages/enter_confirm_mobile';
 import useEnterAndConfirmEmailPages from './sign_up_pages/enter_confirm_email';
 import useAccountRecoveryApi from './api/account_recovery';
@@ -108,10 +107,15 @@ const statsLoggerClient = new StatsLoggerClient(process.env.STATSD_IP);
 
 app.use(requestTime(statsLoggerClient));
 
-app.keys = [config.get('session_key')];
+// session_key may list several comma-separated keys: the first signs cookies, all of them are
+// accepted, and a cookie signed with a later one is re-signed with the first.
+app.keys = String(config.get('session_key'))
+    .split(',')
+    .map((key) => key.trim())
+    .filter(Boolean);
 
 const crypto_key = config.get('server_session_secret');
-session(app, {
+hiveCryptoSession(app, {
     maxAge: 1000 * 3600 * 24 * 60,
     crypto_key,
     key: config.get('session_cookie_key'),
@@ -208,6 +212,7 @@ app.use(
 );
 
 app.use(
+    // eslint-disable-next-line require-yield
     mount('/robots.txt', function* () {
         this.set('Cache-Control', 'public, max-age=86400000');
         this.type = 'text/plain';
@@ -219,7 +224,7 @@ app.use(
 // FIXME SECURITY PRIVACY cycle this uid after a period of time
 app.use(function* (next) {
     const { last_visit } = this.session;
-    this.session.last_visit = (new Date().getTime() / 1000) | 0;
+    this.session.last_visit = Math.floor(new Date().getTime() / 1000);
     const from_link = this.request.headers.referer;
     if (!this.session.uid) {
         this.session.uid = secureRandom.randomBuffer(13).toString('hex');
@@ -271,13 +276,11 @@ if (env !== 'test') {
         }
     });
 
-    const argv = minimist(process.argv.slice(2));
-
     const port = process.env.PORT ? parseInt(process.env.PORT) : 8080;
 
     if (env === 'production') {
         if (cluster.isMaster) {
-            for (let i = 0; i < numProcesses; i++) {
+            for (let i = 0; i < numProcesses; i += 1) {
                 cluster.fork();
             }
             // if a worker dies replace it so application keeps running
@@ -303,7 +306,6 @@ if (env !== 'test') {
 
 // set PERFORMANCE_TRACING to the number of seconds desired for
 // logging hardware stats to the console
-if (process.env.PERFORMANCE_TRACING)
-    setInterval(hardwareStats, 1000 * process.env.PERFORMANCE_TRACING);
+if (process.env.PERFORMANCE_TRACING) setInterval(hardwareStats, 1000 * process.env.PERFORMANCE_TRACING);
 
 module.exports = app;
