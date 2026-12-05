@@ -1,5 +1,6 @@
 {
     "g": {
+        "compromised_account_note": "Ce compte figure sur la liste des comptes potentiellement compromis. Méfiez-vous du phishing et des arnaques : ses liens et ses images sont désactivés, et ne saisissez jamais vos clés sur un site qu'il indique.",
         "age": "ancienneté",
         "amount": "Montant",
         "and": "et",
@@ -614,6 +615,7 @@
         "more_login_methods": "plus de méthodes de connexion"
     },
     "chainvalidation_js": {
+        "compromised_account": "Ce compte figure sur la liste des comptes potentiellement compromis. Les transferts vers ce compte sont bloqués.",
         "account_name_should_not_be_empty": "Account name should not be empty.",
         "account_name_should_be_longer": "Account name should be longer.",
         "account_name_should_be_shorter": "Account name should be shorter.",

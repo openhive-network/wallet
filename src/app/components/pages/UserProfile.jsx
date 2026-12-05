@@ -31,6 +31,7 @@ import normalizeProfile from 'app/utils/NormalizeProfile';
 import userIllegalContent from 'app/utils/userIllegalContent';
 import proxifyImageUrl from 'app/utils/ProxifyUrl';
 import SanitizedLink from 'app/components/elements/SanitizedLink';
+import CompromisedAccounts from 'app/utils/CompromisedAccounts';
 import DropdownMenu from 'app/components/elements/DropdownMenu';
 
 export default class UserProfile extends React.Component {
@@ -288,6 +289,7 @@ export default class UserProfile extends React.Component {
         const website_label = website
             ? website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
             : null;
+        const compromisedAccount = CompromisedAccounts.includes(accountname);
 
         let cover_image_style = {};
         if (cover_image) {
@@ -310,6 +312,11 @@ export default class UserProfile extends React.Component {
                             {about && (
                                 <p className="UserProfile__bio">{about}</p>
                             )}
+                            {compromisedAccount && (
+                                <p className="UserProfile__bio">
+                                    {tt('g.compromised_account_note')}
+                                </p>
+                            )}
                             <p className="UserProfile__info">
                                 {location && (
                                     <span>
@@ -319,10 +326,14 @@ export default class UserProfile extends React.Component {
                                 {website && (
                                     <span>
                                         <Icon name="link" />{' '}
-                                        <SanitizedLink
-                                            url={website}
-                                            text={website_label}
-                                        />
+                                        {compromisedAccount ? (
+                                            website_label
+                                        ) : (
+                                            <SanitizedLink
+                                                url={website}
+                                                text={website_label}
+                                            />
+                                        )}
                                     </span>
                                 )}
                                 <Icon name="calendar" />{' '}

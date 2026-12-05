@@ -21,6 +21,25 @@ describe('Memo', () => {
         );
     });
 
+    it('should hide a memo from a compromised account until revealed', () => {
+        const wrapper = shallow(
+            <Memo
+                fromNegativeRepUser={false}
+                fromAccount="iscrak"
+                text="claim your airdrop"
+            />
+        );
+        expect(wrapper.html()).toContain('bad-actor-warning');
+        expect(wrapper.html()).not.toContain('claim your airdrop');
+
+        wrapper
+            .find('div.ptc')
+            .simulate('click', { preventDefault: () => true });
+        expect(wrapper.html()).toEqual(
+            '<div class="Memo Memo--badActor"><div class="Memo__text">claim your airdrop</div></div>'
+        );
+    });
+
     it('should deal with a memo from a user with bad reputation', () => {
         const wrapper = shallow(
             <Memo fromNegativeRepUser text="sorry charlie" />
