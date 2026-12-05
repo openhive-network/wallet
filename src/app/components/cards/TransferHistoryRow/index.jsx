@@ -425,7 +425,11 @@ class TransferHistoryRow extends React.Component {
                         wordWrap: 'break-word',
                     }}
                 >
-                    <Memo text={data.memo} username={context} />
+                    <Memo
+                        text={data.memo}
+                        username={context}
+                        fromAccount={data.from}
+                    />
                 </td>
             </tr>
         );
