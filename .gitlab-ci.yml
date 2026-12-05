@@ -19,6 +19,7 @@ variables:
     image: docker:27
     tags:
         - public-runner-docker
+        - $RUNNER_TRUST
     services:
         - docker:27-dind
     before_script:
@@ -29,6 +30,7 @@ variables:
     image: ${NODE_TEST_TOOLS_IMAGE}
     tags:
         - public-runner-docker
+        - $RUNNER_TRUST
     before_script:
         - npm ci --no-audit --no-fund
 
