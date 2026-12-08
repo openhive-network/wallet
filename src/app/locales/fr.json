@@ -148,6 +148,8 @@
         "this_will_update_usernames_authtype_key": "Ceci mettra a jour la clé %(authType)s de %(username)s",
         "passwords_do_not_match": "Mots de passe différents",
         "you_need_private_password_or_key_not_a_public_key": "La clé ou le mot de passe privé (et non public) est nécessaire ",
+        "password_change_drops_posting_apps": "Changer le mot de passe retire aussi toutes les applications et tous les comptes autorisés à publier pour vous (autorité posting). Autorisez-les de nouveau ensuite si vous le souhaitez toujours.",
+        "password_change_refused": "L'autorité owner ou active de ce compte contient d'autres comptes, ou l'une de ses autorités a un seuil différent de 1. Rien n'a été modifié : changez ces clés avec un outil qui affiche chaque autorité en entier.",
         "the_rules_of_APP_NAME": {
             "one": "La première règle de %(APP_NAME)s est de ne pas perdre son mot de passe.",
             "second": "La deuxième règle de %(APP_NAME)s est de ne pas perdre son mot de passe.",

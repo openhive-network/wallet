@@ -175,6 +175,11 @@ class ChangePassword extends React.Component {
                                 <br />
                                 {tt('g.the_rules_of_APP_NAME.seventh')}
                             </p>
+                            <p>
+                                <strong>
+                                    {tt('g.password_change_drops_posting_apps')}
+                                </strong>
+                            </p>
                             <hr />
                         </div>
                     )}

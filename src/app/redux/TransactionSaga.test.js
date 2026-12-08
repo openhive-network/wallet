@@ -6,6 +6,8 @@ import {
 import { api, broadcast } from '@hiveio/hive-js';
 import { cloneableGenerator } from 'redux-saga/utils';
 import * as transactionActions from 'app/redux/TransactionReducer';
+import { PrivateKey } from '@hiveio/hive-js/lib/auth/ecc';
+import tt from 'counterpart';
 
 import { configure } from 'enzyme';
 import Adapter from 'enzyme-adapter-react-15';
@@ -201,5 +203,127 @@ describe('TransactionSaga', () => {
             const actual = gen.next().value;
             expect(actual).toEqual(operationSansMemo);
         });
+    });
+});
+
+describe('updateAuthorities (password change)', () => {
+    const accountName = 'alice';
+    const oldPassword = 'P5oldmasterpassword';
+    const newWif = PrivateKey.fromSeed('new master password').toWif();
+    function newKey(role) {
+        return PrivateKey.fromSeed(`${accountName}${role}${newWif}`).toWif();
+    }
+    function pub(wif) {
+        return PrivateKey.fromWif(wif).toPublicKey().toString();
+    }
+    function oldPub(role) {
+        return PrivateKey.fromSeed(`${accountName}${role}${oldPassword}`)
+            .toPublicKey()
+            .toString();
+    }
+    const auths = ['owner', 'active', 'posting', 'memo'].map((authType) => ({
+        authType,
+        oldAuth: oldPassword,
+        newAuth: newKey(authType),
+    }));
+    const authority = (role, extra = {}) => ({
+        weight_threshold: 1,
+        account_auths: [],
+        key_auths: [[oldPub(role), 1]],
+        ...extra,
+    });
+    const nodeAccount = (overrides = {}) => ({
+        name: accountName,
+        owner: authority('owner'),
+        active: authority('active'),
+        posting: authority('posting'),
+        memo_key: oldPub('memo'),
+        json_metadata: '{"profile":{"website":"https://node.example"}}',
+        ...overrides,
+    });
+    const run = (account) => {
+        const onError = jest.fn();
+        const gen = updateAuthorities({
+            payload: {
+                accountName,
+                signingKey: null,
+                auths,
+                onSuccess: () => {},
+                onError,
+            },
+        });
+        expect(gen.next().value).toEqual(
+            call([api, api.getAccountsAsync], [accountName])
+        );
+        return { step: gen.next([account]), onError };
+    };
+
+    it('refuses when the owner authority lists an account', () => {
+        const { step, onError } = run(
+            nodeAccount({
+                owner: authority('owner', { account_auths: [['mallory', 1]] }),
+            })
+        );
+        expect(step.done).toBe(true);
+        expect(onError).toHaveBeenCalledWith(tt('g.password_change_refused'));
+    });
+
+    it('refuses when the active authority lists an account', () => {
+        const { step, onError } = run(
+            nodeAccount({
+                active: authority('active', { account_auths: [['mallory', 1]] }),
+            })
+        );
+        expect(step.done).toBe(true);
+        expect(onError).toHaveBeenCalledWith(tt('g.password_change_refused'));
+    });
+
+    it('refuses a threshold other than 1', () => {
+        [
+            { owner: authority('owner', { weight_threshold: 2 }) },
+            { active: authority('active', { weight_threshold: 0 }) },
+            { posting: authority('posting', { weight_threshold: 0 }) },
+        ].forEach((overrides) => {
+            const { step, onError } = run(nodeAccount(overrides));
+            expect(step.done).toBe(true);
+            expect(onError).toHaveBeenCalledWith(
+                tt('g.password_change_refused')
+            );
+        });
+    });
+
+    it('signs only the new keys, drops posting accounts and leaves the metadata alone', () => {
+        const { step, onError } = run(
+            nodeAccount({
+                owner: authority('owner', {
+                    key_auths: [[oldPub('owner'), 1], [oldPub('memo'), 1]],
+                }),
+                posting: authority('posting', {
+                    account_auths: [['some.app', 1]],
+                }),
+            })
+        );
+        expect(onError).not.toHaveBeenCalled();
+        const only = (role) => ({
+            weight_threshold: 1,
+            account_auths: [],
+            key_auths: [[pub(newKey(role)), 1]],
+        });
+        expect(step.value).toEqual(
+            call(broadcastOperation, {
+                payload: expect.objectContaining({
+                    type: 'account_update',
+                    operation: {
+                        account: accountName,
+                        owner: only('owner'),
+                        active: only('active'),
+                        posting: only('posting'),
+                        memo: undefined,
+                        memo_key: pub(newKey('memo')),
+                        json_metadata: '',
+                    },
+                }),
+            })
+        );
     });
 });

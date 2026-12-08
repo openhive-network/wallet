@@ -148,6 +148,8 @@
         "this_will_update_usernames_authtype_key": "Questo aggiornerà la  %(authType)s key di %(username)s ",
         "passwords_do_not_match": "Le password non corrispondono",
         "you_need_private_password_or_key_not_a_public_key": "Hai bisogno di una password privata o di una chiave (non di una chiave pubblica)",
+        "password_change_drops_posting_apps": "Cambiare la password rimuove anche tutte le app e gli account che possono pubblicare per te (autorità posting). Se li vuoi ancora, autorizzali di nuovo dopo il cambio.",
+        "password_change_refused": "L'autorità owner o active di questo account elenca altri account, oppure una delle sue autorità ha una soglia diversa da 1. Non è stato modificato nulla: cambia queste chiavi con uno strumento che mostri ogni autorità per intero.",
         "the_rules_of_APP_NAME": {
             "one": "La prima regola di %(APP_NAME)sè: Non perdere la tua password.",
             "second": "La seconda regola di %(APP_NAME)s è: Non perdere la tua password.",

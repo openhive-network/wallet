@@ -147,6 +147,8 @@
         "this_will_update_usernames_authtype_key": "确定更改%(username)s%(authType)s的密钥",
         "passwords_do_not_match": "密码不匹配",
         "you_need_private_password_or_key_not_a_public_key": "你需要一个私钥或密码(不能用公钥)",
+        "password_change_drops_posting_apps": "更改密码也会移除所有可以代表您发帖的应用和账户（posting 权限）。如果仍需要它们，请在更改后重新授权。",
+        "password_change_refused": "此账户的 owner 或 active 权限包含其他账户，或者其某个权限的阈值不是 1。未做任何更改：请使用能完整显示每个权限的工具来更改这些密钥。",
         "the_rules_of_APP_NAME": {
             "one": "%(APP_NAME)s的第一条规则是: 不要丢失你的密码。",
             "second": "%(APP_NAME)s的第二条规则是: 不要丢失你的密码。",
