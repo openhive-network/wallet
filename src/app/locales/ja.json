@@ -148,6 +148,8 @@
         "this_will_update_usernames_authtype_key": "%(username)sの%(authType)sキーが更新されます",
         "passwords_do_not_match": "パスワードが一致しません",
         "you_need_private_password_or_key_not_a_public_key": "秘密パスワードまたはキーが必要です（公開キーではありません）",
+        "password_change_drops_posting_apps": "パスワードを変更すると、あなたの代わりに投稿できるすべてのアプリとアカウント（posting 権限）も削除されます。引き続き使う場合は、変更後に改めて許可してください。",
+        "password_change_refused": "このアカウントの owner または active 権限に他のアカウントが含まれているか、いずれかの権限のしきい値が 1 ではありません。何も変更されていません。各権限の全体を表示するツールでこれらのキーを変更してください。",
         "the_rules_of_APP_NAME": {
             "one": "%(APP_NAME)sの第1のルールは：パスワードをなくさないこと。",
             "second": "%(APP_NAME)sの第2のルールは：パスワードをなくさないでください。",
