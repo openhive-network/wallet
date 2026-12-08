@@ -1,6 +1,6 @@
 {
     "g": {
-        "compromised_account_note": "此账户在可能被盗用的账户名单上。谨防网络钓鱼和诈骗：其链接和图片已被禁用，切勿在其指向的网站上输入您的密钥。",
+        "compromised_account_note": "该账户在因钓鱼、诈骗或滥用而被标记的账户名单上（名单可能有误）。其链接和图片已被禁用；切勿在其指向的网站上输入您的密钥。",
         "age": "时间",
         "amount": "数量",
         "and": "和",
@@ -618,7 +618,7 @@
         "more_login_methods": "更多登录方法"
     },
     "chainvalidation_js": {
-        "compromised_account": "此账户在可能被盗用的账户名单上。向其转账已被阻止。",
+        "compromised_account": "该账户在被标记的账户名单上。已禁止向其转账。",
         "account_name_should_not_be_empty": "Account name should not be empty.",
         "account_name_should_be_longer": "Account name should be longer.",
         "account_name_should_be_shorter": "Account name should be shorter.",

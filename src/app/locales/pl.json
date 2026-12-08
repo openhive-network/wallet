@@ -1,6 +1,6 @@
 {
     "g": {
-        "compromised_account_note": "To konto jest na liście potencjalnie przejętych kont. Uważaj na phishing i oszustwa: jego linki i obrazy są wyłączone, a swoich kluczy nigdy nie podawaj na stronie, którą wskazuje.",
+        "compromised_account_note": "To konto jest na liście kont oznaczonych za phishing, oszustwa lub nadużycia (lista może zawierać błędy). Jego linki i obrazy są wyłączone; nigdy nie wpisuj swoich kluczy na stronie, do której prowadzi.",
         "age": "wiek",
         "amount": "Ilość",
         "and": "oraz",
@@ -619,7 +619,7 @@
         "more_login_methods": "więcej metod logowania"
     },
     "chainvalidation_js": {
-        "compromised_account": "To konto jest na liście potencjalnie przejętych kont. Przelewy na nie są zablokowane.",
+        "compromised_account": "To konto jest na liście oznaczonych kont. Przelewy do niego są zablokowane.",
         "account_name_should_not_be_empty": "Account name should not be empty.",
         "account_name_should_be_longer": "Account name should be longer.",
         "account_name_should_be_shorter": "Account name should be shorter.",

@@ -6,7 +6,7 @@ import tt from 'counterpart';
 import classnames from 'classnames';
 import { memo } from '@hiveio/hive-js';
 import BadActorList from 'app/utils/BadActorList';
-import CompromisedAccounts from 'app/utils/CompromisedAccounts';
+import { isCompromisedAccount } from 'app/utils/CompromisedAccounts';
 import { repLog10 } from 'app/utils/ParsersAndFormatters';
 import { isLoggedInWithHiveSigner } from 'app/utils/HiveSigner';
 import * as userActions from 'app/redux/UserReducer';
@@ -82,7 +82,7 @@ export class Memo extends React.Component {
 
         const isFromBadActor =
             BadActorList.indexOf(fromAccount) > -1 ||
-            CompromisedAccounts.includes(fromAccount);
+            isCompromisedAccount(fromAccount);
 
         if (!text || text.length < 1) return <span />;
 

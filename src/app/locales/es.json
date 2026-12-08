@@ -1,6 +1,6 @@
 {
     "g": {
-        "compromised_account_note": "Esta cuenta está en la lista de cuentas potencialmente comprometidas. Cuidado con el phishing y las estafas: sus enlaces e imágenes están desactivados, y nunca introduzcas tus claves en un sitio que indique.",
+        "compromised_account_note": "Esta cuenta está en una lista de cuentas señaladas por phishing, estafas o abusos (la lista puede contener errores). Sus enlaces e imágenes están desactivados; nunca introduzcas tus claves en un sitio al que te lleve.",
         "age": "edad",
         "amount": "Cantidad",
         "and": "y",
@@ -617,7 +617,7 @@
         "more_login_methods": "más métodos de inicio de sesión"
     },
     "chainvalidation_js": {
-        "compromised_account": "Esta cuenta está en la lista de cuentas potencialmente comprometidas. Las transferencias a ella están bloqueadas.",
+        "compromised_account": "Esta cuenta está en una lista de cuentas señaladas. Las transferencias a ella están bloqueadas.",
         "account_name_should_not_be_empty": "Account name should not be empty.",
         "account_name_should_be_longer": "Account name should be longer.",
         "account_name_should_be_shorter": "Account name should be shorter.",

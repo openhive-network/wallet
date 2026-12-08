@@ -31,7 +31,7 @@ import normalizeProfile from 'app/utils/NormalizeProfile';
 import userIllegalContent from 'app/utils/userIllegalContent';
 import proxifyImageUrl from 'app/utils/ProxifyUrl';
 import SanitizedLink from 'app/components/elements/SanitizedLink';
-import CompromisedAccounts from 'app/utils/CompromisedAccounts';
+import { isCompromisedAccount } from 'app/utils/CompromisedAccounts';
 import DropdownMenu from 'app/components/elements/DropdownMenu';
 
 export default class UserProfile extends React.Component {
@@ -289,7 +289,7 @@ export default class UserProfile extends React.Component {
         const website_label = website
             ? website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
             : null;
-        const compromisedAccount = CompromisedAccounts.includes(accountname);
+        const compromisedAccount = isCompromisedAccount(accountname);
 
         let cover_image_style = {};
         if (cover_image) {

@@ -25,6 +25,7 @@ import hardwareStats from './hardwarestats';
 import StatsLoggerClient from './utils/StatsLoggerClient';
 import requestTime from './requesttimings';
 import { getSupportedLocales } from './utils/misc';
+import { onChainCompromisedAccounts } from './utils/OnChainCompromisedAccounts';
 
 if (cluster.isMaster) console.log('application server starting, please wait.');
 
@@ -264,6 +265,16 @@ if (env === 'production') {
 
 if (env !== 'test') {
     const appRender = require('./app_render');
+
+    // @hive.blog's blacklist, the on-chain list of compromised accounts: loaded at start, refreshed every ten minutes
+    app.onChainCompromisedPromise = onChainCompromisedAccounts();
+    setInterval(() => {
+        const refreshed = onChainCompromisedAccounts();
+        // keep serving the previous copy until the new one has arrived
+        refreshed.then(() => {
+            app.onChainCompromisedPromise = refreshed;
+        });
+    }, 600000);
 
     app.use(function* () {
         yield appRender(this, supportedLocales, resolvedAssets);
