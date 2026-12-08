@@ -148,6 +148,8 @@
         "this_will_update_usernames_authtype_key": "Esto actualizará la clave %(authType)s de %(username)s",
         "passwords_do_not_match": "Las contraseñas no coinciden",
         "you_need_private_password_or_key_not_a_public_key": "Necesitas una contraseña o clave privada (no una clave pública)",
+        "password_change_drops_posting_apps": "Cambiar la contraseña también elimina todas las aplicaciones y cuentas que pueden publicar en tu nombre (autoridad posting). Vuelve a autorizarlas después si todavía las quieres.",
+        "password_change_refused": "La autoridad owner o active de esta cuenta incluye otras cuentas, o una de sus autoridades tiene un umbral distinto de 1. No se ha cambiado nada: cambia estas claves con una herramienta que muestre cada autoridad completa.",
         "the_rules_of_APP_NAME": {
             "one": "La primera regla de %(APP_NAME)ses: No pierdas tu contraseña.",
             "second": "La segunda regla de %(APP_NAME)s es: No pierdas tu contraseña.",
