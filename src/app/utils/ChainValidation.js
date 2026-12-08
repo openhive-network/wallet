@@ -1,6 +1,6 @@
 import tt from 'counterpart';
 import BadActorList from 'app/utils/BadActorList';
-import CompromisedAccounts from 'app/utils/CompromisedAccounts';
+import { isCompromisedAccount } from 'app/utils/CompromisedAccounts';
 import VerifiedExchangeList from 'app/utils/VerifiedExchangeList';
 import { PrivateKey } from '@hiveio/hive-js/lib/auth/ecc';
 
@@ -56,7 +56,7 @@ export function validate_account_name(value) {
  * @returns {null|string} string if there's a validation error
  */
 export function validate_account_name_with_memo(name, memo) {
-    if (CompromisedAccounts.includes(name)) {
+    if (isCompromisedAccount(name)) {
         return tt('chainvalidation_js.compromised_account');
     }
     if (VerifiedExchangeList.includes(name) && !memo) {
