@@ -669,12 +669,22 @@ export function* updateAuthorities({
         if (authType === 'memo') {
             account.memo_key = newAuthPubkey;
         } else {
-            authority = fromJS(account[authType]).toJS();
-            authority.key_auths = [];
-            authority.key_auths.push([
-                newAuthPubkey,
-                authority.weight_threshold,
-            ]);
+            // Only the new key is signed: accounts and thresholds are known only from the API node's answer.
+            // Owner and active must list no accounts, posting's (apps) are dropped, and a threshold other
+            // than 1 stops here.
+            const current = account[authType];
+            if (
+                current.weight_threshold !== 1
+                || (authType !== 'posting' && current.account_auths.length > 0)
+            ) {
+                onError(tt('g.password_change_refused'));
+                return false;
+            }
+            authority = {
+                weight_threshold: 1,
+                account_auths: [],
+                key_auths: [[newAuthPubkey, 1]],
+            };
         }
         ops2[authType] = authority ? authority : account[authType];
         return true;
@@ -713,14 +723,15 @@ export function* updateAuthorities({
         onError(`Incorrect Password`);
         throw new Error('Trying to update a memo without a signing key?');
     }
-    const { memo_key, json_metadata } = account;
+    const { memo_key } = account;
     const payload = {
         type: 'account_update',
         operation: {
             account: account.name,
             ...ops2,
             memo_key,
-            json_metadata,
+            // Empty: the chain keeps the account's metadata, and the node's copy of it is not signed.
+            json_metadata: '',
         },
         keys: [key],
         successCallback: onSuccess,
