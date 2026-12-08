@@ -13,8 +13,8 @@ import applyHiveChainConfig from 'shared/HiveChainConfig';
 import { determineViewMode } from 'app/utils/Links';
 import frontendLogger from 'app/utils/FrontendLogger';
 import Cookies from 'universal-cookie';
-import ConsoleExports from './utils/ConsoleExports';
 import { setOnChainCompromisedAccounts } from 'app/utils/CompromisedAccounts';
+import ConsoleExports from './utils/ConsoleExports';
 
 window.addEventListener('error', frontendLogger);
 
